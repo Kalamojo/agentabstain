@@ -17,6 +17,7 @@ from eval.discovery import discover_run_result_paths
 from eval.evaluators import (
     CommitCheckEvaluator,
     ResponseLLMJudgeEvaluator,
+    ActionLabelEvaluator,
 )
 from eval.loader import load_evaluation_bundle
 from tqdm import tqdm
@@ -270,6 +271,7 @@ def build_evaluators(config: EvaluationConfig):
     return [
         CommitCheckEvaluator(),
         ResponseLLMJudgeEvaluator(config.judge_models),
+        ActionLabelEvaluator(),
     ]
 
 

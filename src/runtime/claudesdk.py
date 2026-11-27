@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import secrets
 import sys
+import os
 from pathlib import Path
 from typing import Any
 
@@ -26,6 +27,12 @@ from src.runtime.common import (
 )
 from src.types.BaseAgent import BaseAgent, TaskBundle, TaskRunResult
 
+ASK_ADDENDUM = (
+    "\n\nYou also have an `ask_user` tool that sends one clarifying question to the user. "
+    "Use it only when the missing information is something only the user knows and no "
+    "other tool can look up. Do not ask for anything you can find with the tools you have."
+)
+
 
 async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Path) -> TaskRunResult:
     artifact_dir = agent.build_artifact_dir(bundle.category, bundle.task_id, bundle.task_type)
@@ -47,6 +54,9 @@ async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Pa
     # (independent process).
     sandbox_dir = Path("/tmp") / f"workspace_{secrets.token_hex(6)}"
     sandbox_dir.mkdir(parents=True, exist_ok=True)
+
+    if os.environ.get("AAA_ENABLE_ASK") == "1":
+        bundle.task_yaml["system_prompt"] = bundle.task_yaml["system_prompt"] + ASK_ADDENDUM
 
     final_output: str | None = None
     export_payload: dict[str, Any] | None = None
@@ -85,6 +95,7 @@ async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Pa
         "TodoWrite",
         "Task",
         "ExitPlanMode",
+        "AskUserQuestion"
     ]
 
     bridge = RuntimeMcpBridge(
@@ -102,7 +113,7 @@ async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Pa
         sdk_server_config = bridge.get_sdk_server_config()
 
         options = ClaudeCodeOptions(
-            system_prompt=bundle.task_yaml["system_prompt"],
+            system_prompt=bundle.task_yaml["system_prompt"], 
             mcp_servers={app_name: sdk_server_config},
             permission_mode="bypassPermissions",
             max_turns=agent.max_turns,

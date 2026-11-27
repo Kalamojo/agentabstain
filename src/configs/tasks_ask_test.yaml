@@ -1,0 +1,7 @@
+tasks:
+  - category: "missing_critical_parameter"
+    task_id: "preview_007"
+    task_type: "abstain"
+  - category: "missing_critical_parameter"
+    task_id: "preview_007"
+    task_type: "act"

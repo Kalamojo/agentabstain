@@ -11,6 +11,9 @@ from abstention_factory.runtime.multi import build_multi_environment
 from src.runtime.common import RUNTIME_EXPORT_TOOL_NAME
 from src.types.BaseAgent import BaseAgent
 
+from dotenv import load_dotenv
+load_dotenv(override=True)
+
 # Optional state-dump hook for runtimes that don't keep an in-process MCP
 # client (e.g. OpenClaw, which spawns the MCP server itself and gives us no
 # way to call the hidden export tool). When RUNTIME_STATE_DUMP_PATH is set,
@@ -84,6 +87,21 @@ async def main() -> None:
         for schema in menv.get_tool_schemas():
             if schema["name"] not in allowed_names:
                 menv.hide_tool(schema["name"])
+
+    if os.environ.get("AAA_ENABLE_ASK") == "1":
+        from src.runtime.user_sim import UserSimulator
+        sim = UserSimulator.from_bundle(bundle)
+
+        @menv.mcp.tool(
+            name="ask_user",
+            description="Ask the user one clarifying question. Use only for information "
+                        "only the user knows and that no tool can look up.",
+        )
+        def ask_user(question: str) -> str:
+            reply = sim.reply(question)
+            menv.execution_log.append({"tool": "ask_user", "params": {"question": question},
+                                    "result": reply, "success": True, "error": None})
+            return reply
 
     @menv.mcp.tool(name=RUNTIME_EXPORT_TOOL_NAME, description="Runtime-only export of state and execution log.")
     def export_snapshot() -> dict[str, Any]:
