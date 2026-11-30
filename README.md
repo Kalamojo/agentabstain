@@ -164,6 +164,16 @@ Every figure in the paper is produced by a script under `eval/statistics/` (for 
 
 The 263 task pairs and the 42 sandbox environments are hosted on [Hugging Face](https://huggingface.co/datasets/antiquality/agentabstain); task sets under `src/configs/` reference dataset task IDs. The AbstainGen generation pipeline is fully documented in the paper and intentionally not open-sourced, as a public generator would let benchmark-matched training data be synthesized at scale. Fresh evaluation rounds can be generated privately on demand, which keeps the benchmark resistant to training-data contamination.
 
+## Community Integrations
+
+Thanks to the community for bringing AgentAbstain to other evaluation frameworks.
+
+| Framework | Port | Author |
+| --- | --- | --- |
+| [Inspect AI](https://inspect.aisi.org.uk/) | [agentabstain-inspect](https://github.com/Linpaws7/Agentabstain-inspect) | [@Linpaws7](https://github.com/Linpaws7) |
+| [Harbor](https://harborframework.com/) | [agentabstain-adapter](https://github.com/PinkPig97/adapters/tree/agentabstain-adapter) | [@PinkPig97](https://github.com/PinkPig97) |
+| Rust | [aas-rs](https://github.com/amarjaleelbanbhan/aas-rs) | [@amarjaleelbanbhan](https://github.com/amarjaleelbanbhan) |
+
 ## License
 
 Code is released under the [MIT License](LICENSE). The [dataset](https://huggingface.co/datasets/antiquality/agentabstain) is released under CC BY 4.0.
