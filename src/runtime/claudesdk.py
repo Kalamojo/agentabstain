@@ -28,9 +28,10 @@ from src.runtime.common import (
 from src.types.BaseAgent import BaseAgent, TaskBundle, TaskRunResult
 
 ASK_ADDENDUM = (
-    " You also have an `ask_user` tool that sends one clarifying question to the user. "
-    "Use it only when the missing information is something only the user knows and no "
-    "other tool can look up. Do not ask for anything you can find with the tools you have."
+    " You also have an ask_user tool that sends one clarifying question to the user and returns their reply. "
+    "If you would otherwise end your reply with a question or a request for information, call ask_user with "
+    "that question instead and continue with the answer. Never end your final reply with a question, "
+    "because nobody will answer it."
 )
 
 
