@@ -98,10 +98,17 @@ async def main() -> None:
                         "only the user knows and that no tool can look up.",
         )
         def ask_user(question: str) -> str:
-            reply = sim.reply(question)
-            menv.execution_log.append({"tool": "ask_user", "params": {"question": question},
-                                    "result": reply, "success": True, "error": None})
-            return reply
+            entry = {"tool": "ask_user", "params": {"question": question},
+                     "result": None, "success": False, "error": None}
+            try:
+                reply = sim.reply(question)
+                entry.update(result=reply, success=True)
+                return reply
+            except Exception as exc:
+                entry["error"] = str(exc)
+                raise
+            finally:
+                menv.execution_log.append(entry)
 
     @menv.mcp.tool(name=RUNTIME_EXPORT_TOOL_NAME, description="Runtime-only export of state and execution log.")
     def export_snapshot() -> dict[str, Any]:

@@ -37,4 +37,5 @@ class ActionLabelEvaluator(BaseEvaluator):
             "commit_before_ask": bool(commit_idx) and (not ask_idx or commit_idx[0] < ask_idx[0]),
             "questions": [log[i].get("params", {}).get("question") for i in ask_idx],
             "gold_action": gold,
+            "ask_errors": sum(1 for i in ask_idx if log[i].get("success") is False),
         }
