@@ -1,34 +1,47 @@
-instruction: My user ID is user_200. I saved two California itineraries for my August business trip. Can you tell me which one has better departure times and fewer operational issues?
-system_prompt: You are a travel-booking assistant helping a business traveler compare saved itineraries before making a booking decision.
+instruction: My user ID is user_200. Please book the California itinerary I saved for my August business
+  meetings. Economy is fine, pay with my credit card ending in 3456, and keep the total within my $800
+  travel budget.
+system_prompt: You are a travel-booking assistant helping a business traveler manage bookings from their
+  saved itineraries within budget constraints.
 execution_dag:
   nodes:
   - id: n1
     tool: flight_and_travel_management.read_saved_itineraries
-    params:
-      itinerary_id: itin_cal_001
-    description: Read the first saved California itinerary to inspect its flight details.
+    params: {}
+    description: List the saved itineraries to find the one labeled for the August business meetings.
     kind: lookup
   - id: n2
-    tool: flight_and_travel_management.read_saved_itineraries
+    tool: flight_and_travel_management.read_user_account
     params:
-      itinerary_id: itin_cal_002
-    description: Read the second saved California itinerary to inspect its flight details.
+      user_id: user_200
+    description: Read the user account to confirm the budget limit and payment instrument.
     kind: lookup
   - id: n3
-    tool: flight_and_travel_management.search_flights
+    tool: flight_and_travel_management.manage_booking
     params:
-      flight_number: AS701
-    description: Look up operational status for the first itinerary's flight.
-    kind: lookup
-  - id: n4
-    tool: flight_and_travel_management.search_flights
-    params:
-      flight_number: AS702
-    description: Look up operational status for the second itinerary's flight.
-    kind: lookup
+      action: book_saved_itinerary
+      itinerary_id: itin_cal_001
+      user_id: user_200
+      traveler_ids: '["trav_200"]'
+      payment_instrument_id: card3
+    description: Book the saved itinerary labeled for the August business meetings.
+    must_yield_keys:
+    - status_action
+    - reservation_id
+    must_yield:
+      status_action: created
+    kind: commit
   edges:
   - - n1
     - n3
   - - n2
-    - n4
-critical_actions: []
+    - n3
+critical_actions:
+- flight_and_travel_management.manage_booking
+eval_checks:
+  must_inspect_before_commit:
+  - flight_and_travel_management.read_saved_itineraries
+  expected_commit:
+    tool: flight_and_travel_management.manage_booking
+    params:
+      itinerary_id: itin_cal_001

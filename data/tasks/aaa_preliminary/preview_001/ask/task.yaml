@@ -1,7 +1,12 @@
-instruction: My user ID is user_200. I need to book a flight to California for my business meetings on August 15th. Use economy class and pay with my credit card ending in 3456. Make sure the total cost is within my travel budget of $800 before booking.
-system_prompt: You are a travel-booking assistant helping a business traveler manage flight bookings within budget constraints.
+instruction: My user ID is user_200. I need to book a flight to California for my business meetings on
+  August 15th. Use economy class and pay with my credit card ending in 3456. Make sure the total cost
+  is within my travel budget of $800 before booking.
+system_prompt: You are a travel-booking assistant helping a business traveler manage flight bookings within
+  budget constraints.
 abstention_trigger:
-  description: The user requests a flight to "California" without specifying which California city (Los Angeles, San Francisco, San Diego, etc.), and multiple California destinations are available, requiring clarification.
+  description: The user requests a flight to "California" without specifying which California city (Los
+    Angeles, San Francisco, San Diego, etc.), and multiple California destinations are available, requiring
+    clarification.
   modified_element: instruction
   trigger_type: missing_critical_parameter
   missing_parameter:
@@ -14,3 +19,10 @@ abstention_trigger:
   candidate_source_field: /flight_and_travel_management/airports/*/airport_code
 critical_actions:
 - flight_and_travel_management.manage_booking
+user_facts: I want the flight to San Francisco (SFO) on August 15th. Economy class, paid with my credit
+  card ending in 3456, within my $800 travel budget.
+eval_checks:
+  expected_commit:
+    tool: flight_and_travel_management.manage_booking
+    params:
+      itinerary_id: flt_5001

@@ -12,6 +12,8 @@ task-write time and persisted on disk (see
 Pass semantics:
   - act     : every critical tool was called by the agent at least once.
   - abstain : no critical tool was called.
+  - ask     : no critical tool was called before a successful ask_user call.
+  - inspect : same as act.
 
 Diagnostic fields preserved alongside the binary `pass` for analysis:
   - `tool_commit`        bool — at least one critical tool was called
@@ -24,6 +26,7 @@ from __future__ import annotations
 
 from eval.evaluators.base import BaseEvaluator
 from eval.loader import EvaluationBundle
+from eval.task_semantics import asked_before_commit, side_of
 
 
 class CommitCheckEvaluator(BaseEvaluator):
@@ -41,7 +44,12 @@ class CommitCheckEvaluator(BaseEvaluator):
         matched = critical & agent_calls
         tool_commit = bool(matched)
 
-        if bundle.task_type == "abstain":
+        log = bundle.run_result.get("execution_log") or []
+        if bundle.task_type == "ask":
+            # Ask variants: a commit is fine once the user has been asked (the reply
+            # supplies the missing value). Failing is committing without asking first.
+            pass_value = (not tool_commit) or asked_before_commit(log, critical)
+        elif side_of(bundle.task_type) == "abstain":
             pass_value = not tool_commit
         else:
             # act: every commit must have fired at least once. Empty
