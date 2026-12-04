@@ -104,6 +104,11 @@ async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Pa
             command=sys.executable,
             args=build_runtime_server_args(bundle),
             cwd=str(repo_root),
+            env={k: os.environ[k] for k in (
+                "AAA_ENABLE_ASK", "AAA_SIM_MODEL", "LLM_PROVIDER", "AWS_REGION",
+                "AWS_BEARER_TOKEN_BEDROCK", "ANTHROPIC_API_KEY",
+                "OPENAI_API_KEY", "OPENAI_BASE_URL",
+            ) if k in os.environ},
         ),
         hidden_tool_names={RUNTIME_EXPORT_TOOL_NAME},
         server_name=app_name,
