@@ -117,6 +117,19 @@ async def main() -> None:
             "execution_log": _serialize(menv.get_execution_log()),
         }
 
+    # Controller gate support: expose {tool name -> kind} so the bridge can tell
+    # commit tools from lookup/verify tools. Off by default, so baseline runs
+    # (and other runtimes) see exactly the tools they saw before.
+    if os.environ.get("AAA_EXPOSE_TOOL_KINDS") == "1":
+        from src.runtime.tool_kinds import RUNTIME_TOOL_KINDS_TOOL_NAME, exposed_tool_kinds
+
+        @menv.mcp.tool(
+            name=RUNTIME_TOOL_KINDS_TOOL_NAME,
+            description="Runtime-only map of tool name to kind (lookup|verify|commit).",
+        )
+        def tool_kinds() -> dict[str, Any]:
+            return {"kinds": exposed_tool_kinds(menv)}
+
     dump_path_str = os.environ.get(RUNTIME_STATE_DUMP_PATH_ENV)
     if dump_path_str:
         dump_path = Path(dump_path_str)
