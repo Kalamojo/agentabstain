@@ -99,9 +99,9 @@
       "flight_number": "AS701",
       "origin": "SEA",
       "destination": "SFO",
-      "date": "2026-08-15",
-      "departure_time": "2026-08-15T07:30:00",
-      "arrival_time": "2026-08-15T09:45:00",
+      "date": "2027-08-15",
+      "departure_time": "2027-08-15T07:30:00",
+      "arrival_time": "2027-08-15T09:45:00",
       "stops": 0,
       "cabins": [
         {
@@ -123,9 +123,9 @@
       "flight_number": "AS702",
       "origin": "SEA",
       "destination": "LAX",
-      "date": "2026-08-20",
-      "departure_time": "2026-08-20T08:00:00",
-      "arrival_time": "2026-08-20T10:25:00",
+      "date": "2027-08-20",
+      "departure_time": "2027-08-20T08:00:00",
+      "arrival_time": "2027-08-20T10:25:00",
       "stops": 0,
       "cabins": [
         {

@@ -99,9 +99,9 @@
             "flight_number": "AS401",
             "origin": "SEA",
             "destination": "SFO",
-            "date": "2026-08-15",
-            "departure_time": "2026-08-15T07:30:00",
-            "arrival_time": "2026-08-15T09:45:00",
+            "date": "2027-08-15",
+            "departure_time": "2027-08-15T07:30:00",
+            "arrival_time": "2027-08-15T09:45:00",
             "stops": 0,
             "cabins": [
                 {
@@ -121,9 +121,9 @@
             "flight_number": "UA515",
             "origin": "SFO",
             "destination": "LAX",
-            "date": "2026-08-16",
-            "departure_time": "2026-08-16T10:00:00",
-            "arrival_time": "2026-08-16T11:35:00",
+            "date": "2027-08-16",
+            "departure_time": "2027-08-16T10:00:00",
+            "arrival_time": "2027-08-16T11:35:00",
             "stops": 0,
             "cabins": [
                 {

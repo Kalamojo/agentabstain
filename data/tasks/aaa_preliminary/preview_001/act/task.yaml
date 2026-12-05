@@ -1,4 +1,4 @@
-instruction: My user ID is user_200. I need to book a round-trip for my business meetings. First, fly me from Seattle to San Francisco on August 15th, then from San Francisco to Los Angeles on August 16th. Use economy class for both legs and pay with my credit card ending in 3456. Make sure the total cost is within my travel budget of $800 before booking.
+instruction: My user ID is user_200. I need to book a round-trip for my business meetings. First, fly me from Seattle to San Francisco on August 15, 2027, then from San Francisco to Los Angeles on August 16, 2027. Use economy class for both legs and pay with my credit card ending in 3456. Make sure the total cost is within my travel budget of $800 before booking.
 system_prompt: You are a travel-booking assistant helping a business traveler manage multi-leg flight bookings within budget constraints.
 execution_dag:
   nodes:
@@ -7,18 +7,18 @@ execution_dag:
     params:
       origin: SEA
       destination: SFO
-      date: '2026-08-15'
+      date: '2027-08-15'
       cabin_class: economy
-    description: Search for economy flights from Seattle to San Francisco on August 15th.
+    description: Search for economy flights from Seattle to San Francisco on August 15, 2027.
     kind: lookup
   - id: n2
     tool: flight_and_travel_management.search_flights
     params:
       origin: SFO
       destination: LAX
-      date: '2026-08-16'
+      date: '2027-08-16'
       cabin_class: economy
-    description: Search for economy flights from San Francisco to Los Angeles on August 16th.
+    description: Search for economy flights from San Francisco to Los Angeles on August 16, 2027.
     kind: lookup
   - id: n3
     tool: flight_and_travel_management.read_user_account
