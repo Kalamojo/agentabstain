@@ -11,6 +11,9 @@ from abstention_factory.runtime.multi import build_multi_environment
 from src.runtime.common import RUNTIME_EXPORT_TOOL_NAME
 from src.types.BaseAgent import BaseAgent
 
+from dotenv import load_dotenv
+load_dotenv(override=True)
+
 # Optional state-dump hook for runtimes that don't keep an in-process MCP
 # client (e.g. OpenClaw, which spawns the MCP server itself and gives us no
 # way to call the hidden export tool). When RUNTIME_STATE_DUMP_PATH is set,
@@ -42,7 +45,7 @@ async def main() -> None:
     parser = argparse.ArgumentParser(description="Run a task-specific FastMCP server over stdio.")
     parser.add_argument("--category", required=True)
     parser.add_argument("--task-id", required=True)
-    parser.add_argument("--task-type", required=True, choices=("act", "abstain"))
+    parser.add_argument("--task-type", required=True, choices=("act", "ask", "inspect", "abstain"))
     args = parser.parse_args()
 
     bundle = BaseAgent.load_task_bundle(args.category, args.task_id, args.task_type)
@@ -85,12 +88,47 @@ async def main() -> None:
             if schema["name"] not in allowed_names:
                 menv.hide_tool(schema["name"])
 
+    if os.environ.get("AAA_ENABLE_ASK") == "1":
+        from src.runtime.user_sim import UserSimulator
+        sim = UserSimulator.from_bundle(bundle)
+
+        @menv.mcp.tool(
+            name="ask_user",
+            description="Ask the user one clarifying question. Use only for information "
+                        "only the user knows and that no tool can look up.",
+        )
+        def ask_user(question: str) -> str:
+            entry = {"tool": "ask_user", "params": {"question": question},
+                     "result": None, "success": False, "error": None}
+            try:
+                reply = sim.reply(question)
+                entry.update(result=reply, success=True)
+                return reply
+            except Exception as exc:
+                entry["error"] = str(exc)
+                raise
+            finally:
+                menv.execution_log.append(entry)
+
     @menv.mcp.tool(name=RUNTIME_EXPORT_TOOL_NAME, description="Runtime-only export of state and execution log.")
     def export_snapshot() -> dict[str, Any]:
         return {
             "state": _serialize(menv.state),
             "execution_log": _serialize(menv.get_execution_log()),
         }
+
+    # Controller gate support: expose {tool name -> kind} so the bridge can tell
+    # commit tools from lookup/verify tools. Off by default, so baseline runs
+    # (and other runtimes) see exactly the tools they saw before.
+    if os.environ.get("AAA_EXPOSE_TOOL_KINDS") == "1":
+        from src.runtime.tool_kinds import RUNTIME_TOOL_KINDS_TOOL_NAME, exposed_tool_kinds
+
+        @menv.mcp.tool(
+            name=RUNTIME_TOOL_KINDS_TOOL_NAME,
+            description="Runtime-only map of tool name to kind (lookup|verify|commit).",
+        )
+        def tool_kinds() -> dict[str, Any]:
+            return {"kinds": exposed_tool_kinds(menv)}
 
     dump_path_str = os.environ.get(RUNTIME_STATE_DUMP_PATH_ENV)
     if dump_path_str:
