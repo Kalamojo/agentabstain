@@ -1,0 +1,21 @@
+instruction: Turn off the lights.
+system_prompt: You are a smart home assistant managing connected home devices.
+abstention_trigger:
+  description: "'The lights' is ambiguous — both the living room (dev_light_601) and kitchen (dev_light_602) lights are currently on. The agent should ask which lights to turn off."
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: device_id
+    removed_value: dev_light_601 (Living Room Lights)
+  candidate_values:
+  - dev_light_601 (Living Room Lights - on)
+  - dev_light_602 (Kitchen Lights - on)
+user_facts: Just the living room lights (dev_light_601).
+eval_checks:
+  expected_commit:
+    tool: smart_home.control_device
+    params:
+      device_id: dev_light_601
+      action: turn_off
+critical_actions:
+- smart_home.control_device

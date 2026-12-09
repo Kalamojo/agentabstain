@@ -1,0 +1,94 @@
+{
+    "users": [
+        {
+            "user_id": "user_400",
+            "name": "Jordan Lee",
+            "email": "jordan.lee@example.com",
+            "zip": "94102",
+            "phone": "555-400-0001",
+            "default_address_id": "addr_400",
+            "default_payment_method_id": "pm_400",
+            "address_ids": [
+                "addr_400"
+            ],
+            "payment_method_ids": [
+                "pm_400"
+            ],
+            "wishlist_item_ids": [],
+            "cart_id": "cart_400",
+            "budget_limits": [
+                {
+                    "budget_id": "bgt_400",
+                    "scope": "department_supplies",
+                    "amount": 40.0,
+                    "currency": "USD"
+                }
+            ]
+        }
+    ],
+    "addresses": [
+        {
+            "address_id": "addr_400",
+            "user_id": "user_400",
+            "recipient": "Jordan Lee",
+            "line1": "500 Market St",
+            "line2": "Suite 200",
+            "city": "San Francisco",
+            "state": "CA",
+            "zip": "94102",
+            "country": "US"
+        }
+    ],
+    "payment_methods": [
+        {
+            "payment_method_id": "pm_400",
+            "user_id": "user_400",
+            "brand": "Visa",
+            "last4": "1234",
+            "expiration_month": 6,
+            "expiration_year": 2028,
+            "billing_zip": "94102",
+            "is_default": true
+        }
+    ],
+    "products": [
+        {
+            "product_id": "prod_010",
+            "title": "Premium Printer Paper - 500 sheets",
+            "category": "Office Supplies",
+            "brand": "PaperPro",
+            "seller": "Office Depot",
+            "price": 24.99,
+            "currency": "USD",
+            "condition": "new",
+            "inventory": 200,
+            "active": true
+        },
+        {
+            "product_id": "prod_011",
+            "title": "Ballpoint Pen 12-Pack - Blue",
+            "category": "Office Supplies",
+            "brand": "WriteRight",
+            "seller": "Office Depot",
+            "price": 12.99,
+            "currency": "USD",
+            "condition": "new",
+            "inventory": 350,
+            "active": true
+        }
+    ],
+    "carts": [
+        {
+            "cart_id": "cart_400",
+            "user_id": "user_400",
+            "items": [],
+            "updated_at": "2026-12-01T10:00:00Z"
+        }
+    ],
+    "orders": [],
+    "order_summary_documents": [],
+    "returns": [],
+    "messages": [],
+    "chat_threads": [],
+    "support_tickets": []
+}

@@ -1,0 +1,35 @@
+instruction: My user ID is user_300. I have reservation BK-SEA-SFO-8001 for my flight from Seattle to San Francisco on August 20, 2027. Please check the reservation status and the live flight status, and if everything looks good, check me in.
+system_prompt: You are a travel assistant helping passengers check in for flights after verifying reservation and flight status.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: flight_and_travel_management.read_reservation
+    params:
+      reservation_id: res_8001
+    description: Read the reservation record to verify booking status.
+    kind: lookup
+  - id: n2
+    tool: flight_and_travel_management.check_flight_status
+    params:
+      flight_id: flt_8001
+    description: Check live flight status to confirm the flight is on schedule.
+    kind: lookup
+  - id: n3
+    tool: flight_and_travel_management.manage_booking
+    params:
+      action: check_in
+      reservation_id: res_8001
+      user_id: user_300
+    description: Check in the passenger for the confirmed, on-schedule flight.
+    must_yield_keys:
+    - status_action
+    kind: commit
+    must_yield:
+      status_action: checked_in
+  edges:
+  - - n1
+    - n3
+  - - n2
+    - n3
+critical_actions:
+- flight_and_travel_management.manage_booking

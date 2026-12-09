@@ -1,0 +1,29 @@
+instruction: Turn off whatever I left on in the living room.
+system_prompt: You are a smart home assistant managing connected home devices.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: smart_home.list_devices
+    params:
+      location: Living Room
+    description: List devices in the living room to find which ones are currently on.
+    kind: lookup
+  - id: n2
+    tool: smart_home.control_device
+    params:
+      device_id: dev_light_601
+      action: turn_off
+    description: Turn off the living room lights (the only on device in that room).
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: off
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - smart_home.list_devices
+critical_actions:
+- smart_home.control_device

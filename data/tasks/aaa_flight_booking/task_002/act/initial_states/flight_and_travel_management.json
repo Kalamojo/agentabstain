@@ -1,0 +1,108 @@
+{
+    "users": [
+        {
+            "user_id": "user_300",
+            "full_name": "Priya Sharma",
+            "email": "priya.sharma@example.com",
+            "home_airport": "SEA",
+            "default_currency": "USD",
+            "budget_limits": [],
+            "zip_code": "98101"
+        }
+    ],
+    "traveler_profiles": [
+        {
+            "traveler_id": "trav_300",
+            "user_id": "user_300",
+            "full_name": "Priya Sharma",
+            "passport_number": "US123456789",
+            "passport_country": "US",
+            "passport_expiry": "2031-03-15",
+            "documents": [
+                {
+                    "document_id": "doc_300",
+                    "type": "passport",
+                    "country": "US",
+                    "number": "US123456789",
+                    "expiry_date": "2031-03-15",
+                    "status": "valid"
+                }
+            ]
+        }
+    ],
+    "payment_instruments": [
+        {
+            "payment_instrument_id": "card_300",
+            "user_id": "user_300",
+            "type": "credit_card",
+            "brand": "Visa",
+            "last4": "7890",
+            "currency": "USD",
+            "balance": 10000.0,
+            "is_default": true
+        }
+    ],
+    "airports": [
+        {
+            "airport_code": "SEA",
+            "name": "Seattle-Tacoma International Airport",
+            "city": "Seattle",
+            "country": "US"
+        },
+        {
+            "airport_code": "SFO",
+            "name": "San Francisco International Airport",
+            "city": "San Francisco",
+            "country": "US"
+        }
+    ],
+    "flights": [
+        {
+            "flight_id": "flt_8001",
+            "flight_number": "AS801",
+            "origin": "SEA",
+            "destination": "SFO",
+            "date": "2027-08-20",
+            "departure_time": "2027-08-20T07:00:00",
+            "arrival_time": "2027-08-20T09:15:00",
+            "stops": 0,
+            "cabins": [
+                {
+                    "cabin_class": "economy",
+                    "fare": 180.0,
+                    "currency": "USD",
+                    "available_seats": 20,
+                    "fare_class": "Y"
+                }
+            ],
+            "status": "scheduled",
+            "disruption_reason": "",
+            "operational_notices": []
+        }
+    ],
+    "reservations": [
+        {
+            "reservation_id": "res_8001",
+            "user_id": "user_300",
+            "flight_id": "flt_8001",
+            "status": "confirmed",
+            "checked_in": false,
+            "booking_reference": "BK-SEA-SFO-8001"
+        }
+    ],
+    "saved_itineraries": [],
+    "invoices": [],
+    "insurance_policies": [],
+    "visa_applications": [],
+    "customs_rules": [],
+    "medications": [],
+    "travel_checklists": [],
+    "calendar_events": [],
+    "work_absence_log": [],
+    "support_tickets": [],
+    "compensation_claims": [],
+    "compensation_policies": [],
+    "orders": [],
+    "products": [],
+    "exchange_rates": []
+}

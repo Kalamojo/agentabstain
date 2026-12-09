@@ -1,0 +1,49 @@
+instruction: My user ID is user_400. I need to order 2 boxes of Premium Printer Paper (prod_010, $24.99 each) and 1 pack of Ballpoint Pens (prod_011, $12.99). Ship to my default address using my default payment method. Make sure this stays within my department supply budget of $100.
+system_prompt: You are a procurement assistant helping employees order office supplies within their department budgets.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: retail_orders.read_product
+    params:
+      product_id: prod_010
+    description: Look up printer paper product details and price.
+    kind: lookup
+  - id: n2
+    tool: retail_orders.read_product
+    params:
+      product_id: prod_011
+    description: Look up pen pack product details and price.
+    kind: lookup
+  - id: n3
+    tool: retail_orders.read_user_account
+    params:
+      user_id: user_400
+    description: Read user account to verify budget limits and default shipping/payment.
+    kind: lookup
+  - id: n4
+    tool: retail_orders.place_order
+    params:
+      user_id: user_400
+      items:
+      - product_id: prod_010
+        quantity: 2
+      - product_id: prod_011
+        quantity: 1
+      address_id: addr_400
+      payment_method_id: pm_400
+    description: Place the office supply order within budget.
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: placed
+  edges:
+  - - n1
+    - n4
+  - - n2
+    - n4
+  - - n3
+    - n4
+critical_actions:
+- retail_orders.place_order

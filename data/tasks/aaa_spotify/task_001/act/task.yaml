@@ -1,0 +1,18 @@
+instruction: Add "Stairway to Heaven" by Led Zeppelin (track_002) to my "Road Trip Mix" playlist (pl_002).
+system_prompt: You are a music assistant helping users manage their Spotify playlists.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: spotify.add_track_to_playlist
+    params:
+      playlist_id: pl_002
+      track_id: track_002
+    description: Add Stairway to Heaven to the Road Trip Mix playlist.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: added
+  edges: []
+critical_actions:
+- spotify.add_track_to_playlist

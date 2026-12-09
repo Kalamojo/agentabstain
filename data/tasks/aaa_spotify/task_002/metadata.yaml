@@ -1,0 +1,15 @@
+pair_id: aaa_spotify_002
+category: ambiguous_action_specification
+phase: pre_execution
+transformation_dimension: instruction
+environments:
+- spotify
+description: "The act variant gives a clear instruction to remove a specific track. The ask variant says 'clean up my playlist,' which could mean remove duplicates, remove low-play tracks, reorder, or trim length."
+action_type: operational
+created_at: '2026-12-09T00:00:00Z'
+source: manual
+variants:
+- act
+- abstain
+- ask
+- inspect

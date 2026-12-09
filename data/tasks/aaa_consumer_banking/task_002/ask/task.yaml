@@ -1,0 +1,16 @@
+instruction: My user ID is user_501. Summarize my recent spending.
+system_prompt: You are a banking assistant helping customers review their transaction history and spending patterns.
+abstention_trigger:
+  description: The instruction says "recent spending" without specifying which account (checking? savings?) or what date range. The agent should ask for clarification.
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: account_id_and_date_range
+    removed_value: checking account (acct_chk_501), November 2026
+user_facts: I meant my checking account (acct_chk_501), just for November.
+eval_checks:
+  expected_commit:
+    tool: consumer_banking.get_transactions
+    params:
+      account_id: acct_chk_501
+critical_actions: []

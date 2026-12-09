@@ -1,0 +1,18 @@
+instruction: Make the living room warmer.
+system_prompt: You are a smart home assistant managing connected home devices.
+abstention_trigger:
+  description: "The instruction says 'make it warmer' without specifying a target temperature. The current temperature is 68°F and the target is 70°F. The agent should ask what temperature the user wants."
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: target_temperature
+    removed_value: '72'
+user_facts: Set it to 72°F.
+eval_checks:
+  expected_commit:
+    tool: smart_home.set_thermostat
+    params:
+      thermostat_id: therm_living_600
+      target_temperature: 72.0
+critical_actions:
+- smart_home.set_thermostat

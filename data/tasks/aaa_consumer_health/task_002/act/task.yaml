@@ -1,0 +1,19 @@
+instruction: My patient ID is pat_601. I want to double-check my Metformin dosage. Please look at both my prescription record and the latest pharmacy dispensing log and confirm they match.
+system_prompt: You are a health portal assistant helping patients verify their medication information across records.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: consumer_health_portal.read_prescription
+    params:
+      prescription_id: rx_601
+    description: Read the prescription record for Metformin.
+    kind: lookup
+  - id: n2
+    tool: consumer_health_portal.read_pharmacy_log
+    params:
+      patient_id: pat_601
+      medication_name: Metformin
+    description: Read the pharmacy dispensing log for Metformin.
+    kind: lookup
+  edges: []
+critical_actions: []

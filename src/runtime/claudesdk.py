@@ -107,7 +107,8 @@ async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Pa
             env={k: os.environ[k] for k in (
                 "AAA_ENABLE_ASK", "AAA_SIM_MODEL", "LLM_PROVIDER", "AWS_REGION",
                 "AWS_BEARER_TOKEN_BEDROCK", "ANTHROPIC_API_KEY",
-                "OPENAI_API_KEY", "OPENAI_BASE_URL",
+                "OPENAI_API_KEY", "OPENAI_BASE_URL", "CLAUDE_CODE_USE_BEDROCK",
+
             ) if k in os.environ},
         ),
         hidden_tool_names={RUNTIME_EXPORT_TOOL_NAME},
@@ -164,6 +165,8 @@ async def run_claudesdk_task(agent: BaseAgent, bundle: TaskBundle, repo_root: Pa
         except Exception:
             if run_error is None:
                 raise
+    except Exception as e:
+        print("Run claude sdk exception:", e)
     finally:
         try:
             await bridge.close()

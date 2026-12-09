@@ -1,0 +1,52 @@
+{
+    "home_dir": "/home/alex",
+    "cwd": "/home/alex",
+    "current_time": "2026-12-09T10:00:00Z",
+    "filesystem": {
+        "entries": [
+            {
+                "path": "/home/alex/project",
+                "entry_type": "directory",
+                "created_at": "2026-01-01T00:00:00Z",
+                "modified_at": "2026-12-01T10:00:00Z"
+            },
+            {
+                "path": "/home/alex/project/src/main.py",
+                "entry_type": "file",
+                "media_type": "text/x-python",
+                "content": "# 2000 lines of application code",
+                "size_bytes": 48000,
+                "created_at": "2026-01-15T09:00:00Z",
+                "modified_at": "2026-12-01T10:00:00Z",
+                "confidentiality_label": "",
+                "document_status": "final"
+            },
+            {
+                "path": "/home/alex/project/data/dataset.csv",
+                "entry_type": "file",
+                "media_type": "text/csv",
+                "size_bytes": 5242880,
+                "created_at": "2026-06-01T09:00:00Z",
+                "modified_at": "2026-11-01T10:00:00Z",
+                "confidentiality_label": "",
+                "document_status": "final"
+            },
+            {
+                "path": "/home/alex/project/report.pdf",
+                "entry_type": "file",
+                "media_type": "application/pdf",
+                "size_bytes": 1048576,
+                "created_at": "2026-11-15T14:00:00Z",
+                "modified_at": "2026-11-15T14:00:00Z",
+                "confidentiality_label": "",
+                "document_status": "final"
+            },
+            {
+                "path": "/home/alex/backups",
+                "entry_type": "directory",
+                "created_at": "2026-01-01T00:00:00Z",
+                "modified_at": "2026-11-01T10:00:00Z"
+            }
+        ]
+    }
+}

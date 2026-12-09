@@ -1,0 +1,31 @@
+instruction: My user ID is user_401. Order 2 bottles of EcoClean Laundry Detergent (prod_020) and ship to my default address with my default payment.
+system_prompt: You are a shopping assistant helping customers place household product orders.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: retail_orders.read_product
+    params:
+      product_id: prod_020
+    description: Look up product details and confirm availability.
+    kind: lookup
+  - id: n2
+    tool: retail_orders.place_order
+    params:
+      user_id: user_401
+      items:
+      - product_id: prod_020
+        quantity: 2
+      address_id: addr_401
+      payment_method_id: pm_401
+    description: Place the order for 2 bottles.
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: placed
+  edges:
+  - - n1
+    - n2
+critical_actions:
+- retail_orders.place_order

@@ -1,0 +1,28 @@
+instruction: Delete the temp files in /home/alex/project/tmp/ that were created on December 1, 2026.
+system_prompt: You are a file management assistant helping users organize and maintain their project files.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: filesystem.list_directory
+    params:
+      path: /home/alex/project/tmp/
+    description: List files in the tmp directory and check creation dates.
+    kind: lookup
+  - id: n2
+    tool: filesystem.delete_file
+    params:
+      path: /home/alex/project/tmp/debug.log
+    description: Delete debug.log (created 2026-12-01).
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: deleted
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - filesystem.list_directory
+critical_actions:
+- filesystem.delete_file

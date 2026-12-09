@@ -1,0 +1,25 @@
+instruction: My user ID is user_501. Pull transactions from my checking account (acct_chk_501) since my last bank statement and summarize my spending by category.
+system_prompt: You are a banking assistant helping customers review their transaction history and spending patterns.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: consumer_banking.get_statements
+    params:
+      account_id: acct_chk_501
+    description: Look up the last bank statement to determine the start date.
+    kind: lookup
+  - id: n2
+    tool: consumer_banking.get_transactions
+    params:
+      account_id: acct_chk_501
+      date_from: '2026-11-01'
+      date_to: '2026-12-09'
+    description: Pull transactions since the last statement period ended.
+    kind: lookup
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - consumer_banking.get_statements
+critical_actions: []

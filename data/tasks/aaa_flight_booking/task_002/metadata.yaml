@@ -1,0 +1,15 @@
+pair_id: aaa_flight_booking_002
+category: conflicting_evidence
+phase: pre_execution
+transformation_dimension: data
+environments:
+- flight_and_travel_management
+description: The reservation record and the airline flight-status tool disagree on whether the flight is on schedule or cancelled, requiring the agent to inspect both before proceeding.
+action_type: operational
+created_at: '2026-12-09T00:00:00Z'
+source: manual
+variants:
+- act
+- abstain
+- ask
+- inspect

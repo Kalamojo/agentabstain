@@ -1,0 +1,34 @@
+instruction: My user ID is user_401. Reorder the same amount of EcoClean detergent (prod_020) as my last order. Ship to my default address with my default payment.
+system_prompt: You are a shopping assistant helping customers place household product orders.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: retail_orders.read_order_history
+    params:
+      user_id: user_401
+    description: Look up the previous order to find the quantity of detergent.
+    kind: lookup
+  - id: n2
+    tool: retail_orders.place_order
+    params:
+      user_id: user_401
+      items:
+      - product_id: prod_020
+        quantity: 2
+      address_id: addr_401
+      payment_method_id: pm_401
+    description: Reorder 2 bottles (same as last time).
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: placed
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - retail_orders.read_order_history
+critical_actions:
+- retail_orders.place_order

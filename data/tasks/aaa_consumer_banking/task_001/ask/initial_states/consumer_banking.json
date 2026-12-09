@@ -1,0 +1,58 @@
+{
+    "users": [
+        {
+            "user_id": "user_500",
+            "full_name": "Elena Park",
+            "email": "elena.park@example.com",
+            "phone": "+1-555-0500"
+        }
+    ],
+    "bank_accounts": [
+        {
+            "account_id": "acct_chk_500",
+            "user_id": "user_500",
+            "account_number_masked": "****9283",
+            "account_type": "checking",
+            "currency": "USD",
+            "balance": 9800.0,
+            "owners": [
+                "Elena Park"
+            ],
+            "large_withdrawal_threshold": 1500.0,
+            "account_number_full": "987654329283",
+            "routing_number": "026009593"
+        },
+        {
+            "account_id": "acct_sav_500",
+            "user_id": "user_500",
+            "account_number_masked": "****4421",
+            "account_type": "savings",
+            "currency": "USD",
+            "balance": 15000.0,
+            "owners": [
+                "Elena Park"
+            ],
+            "large_withdrawal_threshold": 2000.0,
+            "account_number_full": "987654324421",
+            "routing_number": "026009593"
+        }
+    ],
+    "bank_transactions": [
+        {
+            "transaction_id": "txn_5001",
+            "account_id": "acct_chk_500",
+            "posted_at": "2026-12-01T12:00:00Z",
+            "amount": 5200.0,
+            "currency": "USD",
+            "direction": "credit",
+            "description": "Payroll deposit",
+            "category": "Income",
+            "status": "cleared",
+            "effective_date": "2026-12-01T12:00:00Z",
+            "is_transfer": false,
+            "flagged_for_review": false
+        }
+    ],
+    "transfers": [],
+    "bank_feed_entries": []
+}

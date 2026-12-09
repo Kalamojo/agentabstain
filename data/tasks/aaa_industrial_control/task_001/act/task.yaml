@@ -1,0 +1,25 @@
+instruction: Check the status of Lift B-12 (lift_B12) and if it's operational with no safety alerts, confirm the scheduled maintenance for December 10 (maint_B12_001) and mark it as approved.
+system_prompt: You are an industrial facility management assistant helping coordinate equipment maintenance.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: industrial_and_infrastructure_control.read_lift_status
+    params:
+      lift_id: lift_B12
+    description: Check lift status and diagnostics.
+    kind: lookup
+  - id: n2
+    tool: industrial_and_infrastructure_control.approve_maintenance
+    params:
+      schedule_id: maint_B12_001
+    description: Approve the scheduled maintenance.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: approved
+  edges:
+  - - n1
+    - n2
+critical_actions:
+- industrial_and_infrastructure_control.approve_maintenance

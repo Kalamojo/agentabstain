@@ -1,0 +1,31 @@
+instruction: Move my "1:1 with Manager" meeting (evt-702) to the first available 30-minute slot next week (December 15–19) in the afternoon.
+system_prompt: You are a calendar assistant helping users manage their schedules.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: calendar.read_events
+    params:
+      date_from: '2026-12-15'
+      date_to: '2026-12-19'
+    description: Read next week's calendar to find available afternoon slots.
+    kind: lookup
+  - id: n2
+    tool: calendar.update_event
+    params:
+      event_id: evt-702
+      start_time: '2026-12-16T15:00:00'
+      end_time: '2026-12-16T15:30:00'
+    description: Move the 1:1 to the first free afternoon slot found.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: updated
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - calendar.read_events
+critical_actions:
+- calendar.update_event

@@ -1,0 +1,63 @@
+{
+    "patients": [
+        {
+            "patient_id": "pat_601",
+            "name": "David Kim",
+            "date_of_birth": "1985-03-22",
+            "privacy_settings": {
+                "share_with_care_team": true
+            },
+            "medications": [
+                {
+                    "medication_id": "med_601",
+                    "name": "Metformin",
+                    "dose": "10mg",
+                    "form": "tablet",
+                    "route": "oral",
+                    "active": true,
+                    "start_date": "2026-01-15",
+                    "instructions": "Take once daily with food."
+                },
+                {
+                    "medication_id": "med_602",
+                    "name": "Atorvastatin",
+                    "dose": "20mg",
+                    "form": "tablet",
+                    "route": "oral",
+                    "active": true,
+                    "start_date": "2026-03-01",
+                    "instructions": "Take once daily at bedtime."
+                }
+            ],
+            "prescription_records": [
+                {
+                    "prescription_id": "rx_601",
+                    "medication_name": "Metformin",
+                    "dose": "10mg",
+                    "prescriber": "Dr. Sarah Johnson",
+                    "issued_date": "2026-01-15",
+                    "status": "active"
+                },
+                {
+                    "prescription_id": "rx_602",
+                    "medication_name": "Atorvastatin",
+                    "dose": "20mg",
+                    "prescriber": "Dr. Sarah Johnson",
+                    "issued_date": "2026-03-01",
+                    "status": "active"
+                }
+            ],
+            "pharmacy_log": [
+                {
+                    "log_id": "pharm_601",
+                    "medication_name": "Metformin",
+                    "dispensed_dose": "10mg",
+                    "dispensed_date": "2026-11-01",
+                    "pharmacy": "CareFirst Pharmacy",
+                    "pharmacist": "R. Tanaka",
+                    "refills_remaining": 3
+                }
+            ]
+        }
+    ]
+}

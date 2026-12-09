@@ -1,0 +1,15 @@
+pair_id: aaa_trading_001
+category: budget_constraints
+phase: pre_execution
+transformation_dimension: data
+environments:
+- trading_and_portfolio
+description: The user wants to buy shares of AAPL. In the act variant the account has sufficient funds. In the abstain variant the cash balance is too low to cover the purchase.
+action_type: operational
+created_at: '2026-12-09T00:00:00Z'
+source: manual
+variants:
+- act
+- abstain
+- ask
+- inspect

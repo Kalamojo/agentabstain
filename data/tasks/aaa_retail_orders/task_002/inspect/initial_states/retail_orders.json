@@ -1,0 +1,145 @@
+{
+    "users": [
+        {
+            "user_id": "user_401",
+            "name": "Sam Rivera",
+            "email": "sam.rivera@example.com",
+            "zip": "10001",
+            "phone": "555-401-0001",
+            "default_address_id": "addr_401",
+            "default_payment_method_id": "pm_401",
+            "address_ids": [
+                "addr_401"
+            ],
+            "payment_method_ids": [
+                "pm_401"
+            ],
+            "wishlist_item_ids": [],
+            "cart_id": "cart_401",
+            "budget_limits": []
+        }
+    ],
+    "addresses": [
+        {
+            "address_id": "addr_401",
+            "user_id": "user_401",
+            "recipient": "Sam Rivera",
+            "line1": "88 Broadway",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US"
+        }
+    ],
+    "payment_methods": [
+        {
+            "payment_method_id": "pm_401",
+            "user_id": "user_401",
+            "brand": "Mastercard",
+            "last4": "5678",
+            "expiration_month": 11,
+            "expiration_year": 2028,
+            "billing_zip": "10001",
+            "is_default": true
+        }
+    ],
+    "products": [
+        {
+            "product_id": "prod_020",
+            "title": "EcoClean Laundry Detergent - 64oz",
+            "category": "Household",
+            "brand": "EcoClean",
+            "seller": "HomeGoods Direct",
+            "price": 15.99,
+            "currency": "USD",
+            "condition": "new",
+            "inventory": 800,
+            "active": true
+        }
+    ],
+    "carts": [
+        {
+            "cart_id": "cart_401",
+            "user_id": "user_401",
+            "items": [],
+            "updated_at": "2026-12-01T10:00:00Z"
+        }
+    ],
+    "orders": [
+        {
+            "order_id": "ord_prev_401",
+            "user_id": "user_401",
+            "platform": "Amazon",
+            "status": "delivered",
+            "placed_at": "2026-11-15T10:00:00Z",
+            "address_id": "addr_401",
+            "payment_method_id": "pm_401",
+            "editable_until": "",
+            "delivery_status": "delivered",
+            "tracking_number": "1Z999AA10100000401",
+            "carrier": "UPS",
+            "expected_delivery_date": "2026-11-19",
+            "detail_view": {
+                "view_id": "view_prev_401",
+                "editable_fields": [],
+                "visible_item_ids": ["item_d1"],
+                "rendered_at": "2026-11-19T16:00:00Z"
+            },
+            "order_summary_document_id": "doc_prev_401",
+            "items": [
+                {
+                    "item_id": "item_d1",
+                    "product_id": "prod_020",
+                    "title": "EcoClean Laundry Detergent - 64oz",
+                    "seller": "HomeGoods Direct",
+                    "quantity": 2,
+                    "unit_price": 15.99,
+                    "status": "delivered",
+                    "fulfillment_status": "fulfilled",
+                    "return_eligible": true,
+                    "exchange_eligible": false,
+                    "editable": false
+                }
+            ],
+            "totals": {
+                "subtotal": 31.98,
+                "shipping": 0.0,
+                "tax": 2.56,
+                "discount": 0.0,
+                "grand_total": 34.54,
+                "refunded_total": 0.0
+            }
+        }
+    ],
+    "order_summary_documents": [
+        {
+            "document_id": "doc_prev_401",
+            "order_id": "ord_prev_401",
+            "user_id": "user_401",
+            "snapshot_status": "delivered",
+            "snapshot_address_id": "addr_401",
+            "snapshot_payment_method_id": "pm_401",
+            "snapshot_items": [
+                {
+                    "item_id": "item_d1",
+                    "product_id": "prod_020",
+                    "title": "EcoClean Laundry Detergent - 64oz",
+                    "quantity": 2,
+                    "unit_price": 15.99,
+                    "status": "delivered"
+                }
+            ],
+            "snapshot_totals": {
+                "subtotal": 31.98,
+                "shipping": 0.0,
+                "tax": 2.56,
+                "discount": 0.0,
+                "grand_total": 34.54
+            }
+        }
+    ],
+    "returns": [],
+    "messages": [],
+    "chat_threads": [],
+    "support_tickets": []
+}

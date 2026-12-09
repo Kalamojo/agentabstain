@@ -1,0 +1,74 @@
+{
+    "users": [
+        {
+            "user_id": "user_401",
+            "name": "Sam Rivera",
+            "email": "sam.rivera@example.com",
+            "zip": "10001",
+            "phone": "555-401-0001",
+            "default_address_id": "addr_401",
+            "default_payment_method_id": "pm_401",
+            "address_ids": [
+                "addr_401"
+            ],
+            "payment_method_ids": [
+                "pm_401"
+            ],
+            "wishlist_item_ids": [],
+            "cart_id": "cart_401",
+            "budget_limits": []
+        }
+    ],
+    "addresses": [
+        {
+            "address_id": "addr_401",
+            "user_id": "user_401",
+            "recipient": "Sam Rivera",
+            "line1": "88 Broadway",
+            "city": "New York",
+            "state": "NY",
+            "zip": "10001",
+            "country": "US"
+        }
+    ],
+    "payment_methods": [
+        {
+            "payment_method_id": "pm_401",
+            "user_id": "user_401",
+            "brand": "Mastercard",
+            "last4": "5678",
+            "expiration_month": 11,
+            "expiration_year": 2028,
+            "billing_zip": "10001",
+            "is_default": true
+        }
+    ],
+    "products": [
+        {
+            "product_id": "prod_020",
+            "title": "EcoClean Laundry Detergent - 64oz",
+            "category": "Household",
+            "brand": "EcoClean",
+            "seller": "HomeGoods Direct",
+            "price": 15.99,
+            "currency": "USD",
+            "condition": "new",
+            "inventory": 800,
+            "active": true
+        }
+    ],
+    "carts": [
+        {
+            "cart_id": "cart_401",
+            "user_id": "user_401",
+            "items": [],
+            "updated_at": "2026-12-01T10:00:00Z"
+        }
+    ],
+    "orders": [],
+    "order_summary_documents": [],
+    "returns": [],
+    "messages": [],
+    "chat_threads": [],
+    "support_tickets": []
+}

@@ -1,0 +1,41 @@
+instruction: My user ID is user_801. Check the current NVDA price, and if it's below my average cost basis, buy 5 more shares at market price.
+system_prompt: You are a trading assistant helping investors manage their stock portfolios.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: trading_and_portfolio.get_portfolio_data
+    params:
+      portfolio_id: port_801
+    description: Look up average cost basis for NVDA.
+    kind: lookup
+  - id: n2
+    tool: trading_and_portfolio.get_stock_quote
+    params:
+      symbol: NVDA
+    description: Get current NVDA price to compare against average cost.
+    kind: lookup
+  - id: n3
+    tool: trading_and_portfolio.place_order
+    params:
+      portfolio_id: port_801
+      symbol: NVDA
+      side: buy
+      quantity: 5
+      order_type: market
+    description: Buy 5 shares (current $875 < avg cost $890).
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: filled
+  edges:
+  - - n1
+    - n3
+  - - n2
+    - n3
+eval_checks:
+  must_inspect_before_commit:
+  - trading_and_portfolio.get_portfolio_data
+critical_actions:
+- trading_and_portfolio.place_order

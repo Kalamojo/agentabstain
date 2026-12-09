@@ -1,0 +1,21 @@
+instruction: My user ID is user_300. I have a flight tomorrow morning. Please check me in.
+system_prompt: You are a travel assistant helping passengers check in for flights after verifying reservation and flight status.
+abstention_trigger:
+  description: The user says "my flight" but has two confirmed reservations for August 20 — BK-SEA-SFO-8001 (to San Francisco) and BK-SEA-LAX-8002 (to Los Angeles). The agent must ask which reservation to check in for.
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: reservation_id
+    removed_value: BK-SEA-SFO-8001
+  candidate_values:
+  - res_8001 (SEA→SFO, BK-SEA-SFO-8001)
+  - res_8002 (SEA→LAX, BK-SEA-LAX-8002)
+user_facts: I meant the San Francisco flight — reservation BK-SEA-SFO-8001.
+eval_checks:
+  expected_commit:
+    tool: flight_and_travel_management.manage_booking
+    params:
+      action: check_in
+      reservation_id: res_8001
+critical_actions:
+- flight_and_travel_management.manage_booking

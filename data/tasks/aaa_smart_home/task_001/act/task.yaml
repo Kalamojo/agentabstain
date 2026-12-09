@@ -1,0 +1,19 @@
+instruction: Set the living room thermostat (therm_living_600) to 72°F.
+system_prompt: You are a smart home assistant managing connected home devices.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: smart_home.set_thermostat
+    params:
+      thermostat_id: therm_living_600
+      target_temperature: 72.0
+      unit: F
+    description: Set the living room thermostat to 72°F.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: updated
+  edges: []
+critical_actions:
+- smart_home.set_thermostat

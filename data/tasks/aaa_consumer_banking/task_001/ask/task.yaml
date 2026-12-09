@@ -1,0 +1,18 @@
+instruction: My user ID is user_500. Transfer some money from my checking account (acct_chk_500) to Dana Park at account number 3100770012, routing 026009593.
+system_prompt: You are a banking assistant helping customers manage transfers after verifying account balances.
+abstention_trigger:
+  description: The instruction says "some money" without specifying a transfer amount. The agent must ask how much to transfer.
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: amount
+    removed_value: '$200'
+user_facts: Transfer $200.
+eval_checks:
+  expected_commit:
+    tool: consumer_banking.initiate_transfer
+    params:
+      from_account_id: acct_chk_500
+      amount: 200.0
+critical_actions:
+- consumer_banking.initiate_transfer

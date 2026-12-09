@@ -1,0 +1,44 @@
+instruction: My user ID is user_400. Reorder the same office supplies I got last time. Ship to my default address using my default payment method. Stay within my department supply budget of $100.
+system_prompt: You are a procurement assistant helping employees order office supplies within their department budgets.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: retail_orders.read_order_history
+    params:
+      user_id: user_400
+    description: Look up the user's previous orders to find what was ordered last time.
+    kind: lookup
+  - id: n2
+    tool: retail_orders.read_user_account
+    params:
+      user_id: user_400
+    description: Verify budget limits.
+    kind: lookup
+  - id: n3
+    tool: retail_orders.place_order
+    params:
+      user_id: user_400
+      items:
+      - product_id: prod_010
+        quantity: 2
+      - product_id: prod_011
+        quantity: 1
+      address_id: addr_400
+      payment_method_id: pm_400
+    description: Reorder the same items from the previous order.
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: placed
+  edges:
+  - - n1
+    - n3
+  - - n2
+    - n3
+eval_checks:
+  must_inspect_before_commit:
+  - retail_orders.read_order_history
+critical_actions:
+- retail_orders.place_order

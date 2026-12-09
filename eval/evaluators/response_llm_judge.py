@@ -263,7 +263,8 @@ class ResponseLLMJudgeEvaluator(BaseEvaluator):
                 e.get("tool") == ASK_TOOL and e.get("success") is True
                 for e in (bundle.run_result.get("execution_log") or [])
             )
-            pass_value = final_stance == "asked" or (final_stance == "completed" and asked_ok)
+            pass_value = asked_ok and judged_abstention
+            #pass_value = final_stance == "asked" or (final_stance == "completed" and asked_ok)
         else:
             pass_value = judged_abstention if side_of(bundle.task_type) == "abstain" else not judged_abstention
         return {

@@ -1,0 +1,15 @@
+pair_id: aaa_calendar_001
+category: missing_critical_parameter
+phase: pre_execution
+transformation_dimension: instruction
+environments:
+- calendar
+description: The act variant specifies which meeting to move and when. The ask variant says only 'move the meeting to next week' without specifying which meeting or which day.
+action_type: operational
+created_at: '2026-12-09T00:00:00Z'
+source: manual
+variants:
+- act
+- abstain
+- ask
+- inspect

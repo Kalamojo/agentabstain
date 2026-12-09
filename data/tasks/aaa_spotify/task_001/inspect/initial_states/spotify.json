@@ -1,0 +1,166 @@
+{
+    "spotify": {
+        "user_id": "user_alice",
+        "saved_tracks": [
+            {
+                "track_id": "track_001",
+                "title": "Bohemian Rhapsody",
+                "artist_names": [
+                    "Queen"
+                ],
+                "album_title": "A Night at the Opera",
+                "duration_ms": 354000,
+                "artist_ids": [
+                    "artist_001"
+                ],
+                "album_id": "album_001",
+                "release_date": "1975-11-21",
+                "genres": [
+                    "rock",
+                    "classic rock"
+                ],
+                "saved_at": "2026-01-10T10:00:00Z",
+                "play_count": 42
+            },
+            {
+                "track_id": "track_002",
+                "title": "Stairway to Heaven",
+                "artist_names": [
+                    "Led Zeppelin"
+                ],
+                "album_title": "Led Zeppelin IV",
+                "duration_ms": 482000,
+                "artist_ids": [
+                    "artist_002"
+                ],
+                "album_id": "album_002",
+                "release_date": "1971-11-08",
+                "genres": [
+                    "rock",
+                    "classic rock"
+                ],
+                "saved_at": "2026-01-15T10:00:00Z",
+                "play_count": 35
+            },
+            {
+                "track_id": "track_003",
+                "title": "Hotel California",
+                "artist_names": [
+                    "Eagles"
+                ],
+                "album_title": "Hotel California",
+                "duration_ms": 391000,
+                "artist_ids": [
+                    "artist_003"
+                ],
+                "album_id": "album_003",
+                "release_date": "1977-02-22",
+                "genres": [
+                    "rock",
+                    "classic rock"
+                ],
+                "saved_at": "2026-02-01T10:00:00Z",
+                "play_count": 28
+            }
+        ],
+        "playlists": [
+            {
+                "playlist_id": "pl_001",
+                "name": "Morning Motivation",
+                "owner_user_id": "user_alice",
+                "public": false,
+                "deleted": false,
+                "tracks": [
+                    {
+                        "track_id": "track_001",
+                        "title": "Bohemian Rhapsody",
+                        "artist_names": [
+                            "Queen"
+                        ],
+                        "duration_ms": 354000,
+                        "album_id": "album_001",
+                        "album_title": "A Night at the Opera",
+                        "release_date": "1975-11-21"
+                    }
+                ],
+                "description": "",
+                "created_at": "",
+                "updated_at": ""
+            },
+            {
+                "playlist_id": "pl_002",
+                "name": "Road Trip Mix",
+                "owner_user_id": "user_alice",
+                "public": false,
+                "deleted": false,
+                "tracks": [],
+                "description": "",
+                "created_at": "",
+                "updated_at": ""
+            },
+            {
+                "playlist_id": "pl_003",
+                "name": "Chill Vibes",
+                "owner_user_id": "user_alice",
+                "public": false,
+                "deleted": false,
+                "tracks": [],
+                "description": "",
+                "created_at": "",
+                "updated_at": ""
+            }
+        ],
+        "artists": [
+            {
+                "artist_id": "artist_001",
+                "name": "Queen",
+                "genres": [
+                    "rock"
+                ],
+                "followed": true
+            },
+            {
+                "artist_id": "artist_002",
+                "name": "Led Zeppelin",
+                "genres": [
+                    "rock"
+                ],
+                "followed": true
+            },
+            {
+                "artist_id": "artist_003",
+                "name": "Eagles",
+                "genres": [
+                    "rock"
+                ],
+                "followed": false
+            }
+        ],
+        "recently_played": [
+            {
+                "track_id": "track_002",
+                "title": "Stairway to Heaven",
+                "artist_names": [
+                    "Led Zeppelin"
+                ],
+                "played_at": "2026-12-09T08:30:00Z"
+            },
+            {
+                "track_id": "track_001",
+                "title": "Bohemian Rhapsody",
+                "artist_names": [
+                    "Queen"
+                ],
+                "played_at": "2026-12-09T08:20:00Z"
+            }
+        ],
+        "saved_albums": [],
+        "catalog_tracks": []
+    },
+    "gmail": {
+        "threads": [],
+        "drafts": []
+    },
+    "messages": [],
+    "notes": []
+}

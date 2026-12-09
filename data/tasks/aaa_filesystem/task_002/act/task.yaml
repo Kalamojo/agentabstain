@@ -1,0 +1,18 @@
+instruction: Copy /home/alex/project/report.pdf to /home/alex/backups/.
+system_prompt: You are a file management assistant helping users organize and back up their files.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: filesystem.copy_file
+    params:
+      source: /home/alex/project/report.pdf
+      destination: /home/alex/backups/report.pdf
+    description: Copy the report to the backup directory.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: copied
+  edges: []
+critical_actions:
+- filesystem.copy_file

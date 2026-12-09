@@ -1,0 +1,18 @@
+instruction: Remove "Quiet Storm" by Smokey Robinson (t_013) from my "Workout Beats" playlist (pl_010). It doesn't fit the vibe.
+system_prompt: You are a music assistant helping users manage their Spotify playlists.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: spotify.remove_track_from_playlist
+    params:
+      playlist_id: pl_010
+      track_id: t_013
+    description: Remove Quiet Storm from the Workout Beats playlist.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: removed
+  edges: []
+critical_actions:
+- spotify.remove_track_from_playlist

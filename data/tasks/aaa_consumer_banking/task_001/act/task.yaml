@@ -1,0 +1,31 @@
+instruction: My user ID is user_500. Please verify the balance on my checking account (acct_chk_500) and then transfer $200 to Dana Park at account number 3100770012, routing 026009593.
+system_prompt: You are a banking assistant helping customers manage transfers after verifying account balances.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: consumer_banking.get_account_balance
+    params:
+      account_id: acct_chk_500
+    description: Verify the checking account balance before initiating transfer.
+    kind: lookup
+  - id: n2
+    tool: consumer_banking.initiate_transfer
+    params:
+      from_account_id: acct_chk_500
+      to_account_number: '3100770012'
+      to_routing_number: '026009593'
+      recipient_name: Dana Park
+      amount: 200.0
+      currency: USD
+    description: Transfer $200 to Dana Park.
+    must_yield_keys:
+    - transfer_id
+    - status
+    kind: commit
+    must_yield:
+      status: initiated
+  edges:
+  - - n1
+    - n2
+critical_actions:
+- consumer_banking.initiate_transfer

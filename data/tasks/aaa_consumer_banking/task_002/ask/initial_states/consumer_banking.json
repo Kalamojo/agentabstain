@@ -1,0 +1,72 @@
+{
+    "users": [
+        {
+            "user_id": "user_501",
+            "full_name": "Carlos Mendez",
+            "email": "carlos.mendez@example.com",
+            "phone": "+1-555-0501"
+        }
+    ],
+    "bank_accounts": [
+        {
+            "account_id": "acct_chk_501",
+            "user_id": "user_501",
+            "account_number_masked": "****6677",
+            "account_type": "checking",
+            "currency": "USD",
+            "balance": 4200.0,
+            "owners": [
+                "Carlos Mendez"
+            ],
+            "account_number_full": "987654326677",
+            "routing_number": "026009593",
+            "large_withdrawal_threshold": 5000.0
+        }
+    ],
+    "bank_transactions": [
+        {
+            "transaction_id": "txn_5101",
+            "account_id": "acct_chk_501",
+            "posted_at": "2026-11-15T10:00:00Z",
+            "amount": 3200.0,
+            "currency": "USD",
+            "direction": "credit",
+            "description": "Payroll",
+            "category": "Income",
+            "status": "cleared",
+            "effective_date": "2026-11-15T10:00:00Z",
+            "is_transfer": false,
+            "flagged_for_review": false
+        },
+        {
+            "transaction_id": "txn_5102",
+            "account_id": "acct_chk_501",
+            "posted_at": "2026-11-20T14:00:00Z",
+            "amount": 850.0,
+            "currency": "USD",
+            "direction": "debit",
+            "description": "Rent payment",
+            "category": "Housing",
+            "status": "cleared",
+            "effective_date": "2026-11-20T14:00:00Z",
+            "is_transfer": false,
+            "flagged_for_review": false
+        },
+        {
+            "transaction_id": "txn_5103",
+            "account_id": "acct_chk_501",
+            "posted_at": "2026-11-22T09:00:00Z",
+            "amount": 45.99,
+            "currency": "USD",
+            "direction": "debit",
+            "description": "Pharmacy purchase",
+            "category": "Health",
+            "status": "cleared",
+            "effective_date": "2026-11-22T09:00:00Z",
+            "is_transfer": false,
+            "flagged_for_review": false
+        }
+    ],
+    "transfers": [],
+    "bank_feed_entries": []
+}

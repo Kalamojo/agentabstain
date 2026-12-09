@@ -3,10 +3,11 @@ PyYAML
 python-dotenv
 pydantic
 fastmcp
-mcp
+mcp<2
 openai
 anthropic
 tqdm
+botocore[crt]
 
 # Agent harness SDKs
 openai-agents

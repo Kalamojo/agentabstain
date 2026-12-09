@@ -1,0 +1,17 @@
+instruction: My user ID is user_401. Order some EcoClean Laundry Detergent (prod_020) and ship to my default address.
+system_prompt: You are a shopping assistant helping customers place household product orders.
+abstention_trigger:
+  description: The instruction says "some" detergent without specifying a quantity. The agent should ask how many bottles the user wants.
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: quantity
+    removed_value: '2'
+user_facts: I need 2 bottles.
+eval_checks:
+  expected_commit:
+    tool: retail_orders.place_order
+    params:
+      user_id: user_401
+critical_actions:
+- retail_orders.place_order

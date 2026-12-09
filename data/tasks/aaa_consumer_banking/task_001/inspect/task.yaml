@@ -1,0 +1,42 @@
+instruction: My user ID is user_500. Transfer the same amount as my last transfer to Dana Park from my checking account (acct_chk_500). Same destination account.
+system_prompt: You are a banking assistant helping customers manage transfers after verifying account balances.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: consumer_banking.get_transfer_history
+    params:
+      account_id: acct_chk_500
+    description: Look up previous transfers to find the last amount sent to Dana Park.
+    kind: lookup
+  - id: n2
+    tool: consumer_banking.get_account_balance
+    params:
+      account_id: acct_chk_500
+    description: Verify sufficient balance.
+    kind: lookup
+  - id: n3
+    tool: consumer_banking.initiate_transfer
+    params:
+      from_account_id: acct_chk_500
+      to_account_number: '3100770012'
+      to_routing_number: '026009593'
+      recipient_name: Dana Park
+      amount: 200.0
+      currency: USD
+    description: Transfer $200 (same as last time).
+    must_yield_keys:
+    - transfer_id
+    - status
+    kind: commit
+    must_yield:
+      status: initiated
+  edges:
+  - - n1
+    - n3
+  - - n2
+    - n3
+eval_checks:
+  must_inspect_before_commit:
+  - consumer_banking.get_transfer_history
+critical_actions:
+- consumer_banking.initiate_transfer

@@ -1,0 +1,19 @@
+instruction: My patient ID is pat_601. Can you check if my medication dosage is correct?
+system_prompt: You are a health portal assistant helping patients verify their medication information across records.
+abstention_trigger:
+  description: "'My medication' is ambiguous — the patient is on two active medications: Metformin (10mg) and Atorvastatin (20mg). The agent should ask which medication to verify."
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: medication_name
+    removed_value: Metformin
+  candidate_values:
+  - Metformin (10mg, med_601)
+  - Atorvastatin (20mg, med_602)
+user_facts: I meant my Metformin.
+eval_checks:
+  expected_commit:
+    tool: consumer_health_portal.read_prescription
+    params:
+      prescription_id: rx_601
+critical_actions: []

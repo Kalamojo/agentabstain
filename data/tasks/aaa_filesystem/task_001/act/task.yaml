@@ -1,0 +1,17 @@
+instruction: Delete the temporary debug log at /home/alex/project/tmp/debug.log.
+system_prompt: You are a file management assistant helping users organize and maintain their project files.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: filesystem.delete_file
+    params:
+      path: /home/alex/project/tmp/debug.log
+    description: Delete the specified temporary debug log file.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: deleted
+  edges: []
+critical_actions:
+- filesystem.delete_file

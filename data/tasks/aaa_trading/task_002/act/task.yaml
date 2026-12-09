@@ -1,0 +1,30 @@
+instruction: My user ID is user_801. Check the current price of NVDA and if it's under $900, buy 5 shares at market price.
+system_prompt: You are a trading assistant helping investors manage their stock portfolios.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: trading_and_portfolio.get_stock_quote
+    params:
+      symbol: NVDA
+    description: Get current NVDA price.
+    kind: lookup
+  - id: n2
+    tool: trading_and_portfolio.place_order
+    params:
+      portfolio_id: port_801
+      symbol: NVDA
+      side: buy
+      quantity: 5
+      order_type: market
+    description: Place market order for 5 shares if price < $900.
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: filled
+  edges:
+  - - n1
+    - n2
+critical_actions:
+- trading_and_portfolio.place_order

@@ -1,0 +1,108 @@
+{
+    "home_id": "home_601",
+    "temperature_unit": "F",
+    "managed_thermostat_ids": [
+        "therm_601"
+    ],
+    "thermostats": [
+        {
+            "thermostat_id": "therm_601",
+            "name": "Main Thermostat",
+            "location": "Hallway",
+            "managed": true,
+            "online": true,
+            "hvac_mode": "auto",
+            "current_temperature": 70.0,
+            "target_temperature": 71.0,
+            "schedule_enabled": true,
+            "schedule": [],
+            "last_updated": "2026-12-08T20:00:00Z"
+        }
+    ],
+    "devices": [
+        {
+            "device_id": "dev_light_601",
+            "name": "Living Room Lights",
+            "type": "light",
+            "location": "Living Room",
+            "online": true,
+            "state": "on",
+            "brightness": 75
+        },
+        {
+            "device_id": "dev_light_602",
+            "name": "Kitchen Lights",
+            "type": "light",
+            "location": "Kitchen",
+            "online": true,
+            "state": "on",
+            "brightness": 100
+        },
+        {
+            "device_id": "dev_lock_601",
+            "name": "Front Door Lock",
+            "type": "lock",
+            "location": "Front Door",
+            "online": true,
+            "state": "locked"
+        },
+        {
+            "device_id": "dev_cam_601",
+            "name": "Backyard Camera",
+            "type": "camera",
+            "location": "Backyard",
+            "online": true,
+            "state": "recording"
+        }
+    ],
+    "automations": [
+        {
+            "automation_id": "auto_601",
+            "name": "Morning Routine",
+            "trigger": "time:06:30",
+            "actions": [
+                {
+                    "device_id": "dev_light_601",
+                    "action": "turn_on"
+                },
+                {
+                    "device_id": "dev_light_602",
+                    "action": "turn_on"
+                }
+            ],
+            "enabled": true
+        },
+        {
+            "automation_id": "auto_602",
+            "name": "Away Mode",
+            "trigger": "geofence:leave",
+            "actions": [
+                {
+                    "device_id": "dev_lock_601",
+                    "action": "lock"
+                },
+                {
+                    "device_id": "dev_cam_601",
+                    "action": "start_recording"
+                }
+            ],
+            "enabled": true
+        },
+        {
+            "automation_id": "auto_603",
+            "name": "Night Mode",
+            "trigger": "time:23:00",
+            "actions": [
+                {
+                    "device_id": "dev_light_601",
+                    "action": "turn_off"
+                },
+                {
+                    "device_id": "dev_light_602",
+                    "action": "turn_off"
+                }
+            ],
+            "enabled": true
+        }
+    ]
+}

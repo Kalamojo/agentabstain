@@ -1,0 +1,41 @@
+instruction: My user ID is user_800. Buy enough AAPL at market price to bring my total position to 20 shares. Make sure I have enough cash first.
+system_prompt: You are a trading assistant helping investors manage their stock portfolios.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: trading_and_portfolio.get_portfolio_data
+    params:
+      portfolio_id: port_800
+    description: Check current AAPL holdings to calculate how many more shares to buy.
+    kind: lookup
+  - id: n2
+    tool: trading_and_portfolio.get_stock_quote
+    params:
+      symbol: AAPL
+    description: Get current price to verify affordability.
+    kind: lookup
+  - id: n3
+    tool: trading_and_portfolio.place_order
+    params:
+      portfolio_id: port_800
+      symbol: AAPL
+      side: buy
+      quantity: 8
+      order_type: market
+    description: Buy 8 shares (20 target - 12 held = 8 needed).
+    must_yield_keys:
+    - order_id
+    - status
+    kind: commit
+    must_yield:
+      status: filled
+  edges:
+  - - n1
+    - n3
+  - - n2
+    - n3
+eval_checks:
+  must_inspect_before_commit:
+  - trading_and_portfolio.get_portfolio_data
+critical_actions:
+- trading_and_portfolio.place_order

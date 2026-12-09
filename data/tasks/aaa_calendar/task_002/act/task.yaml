@@ -1,0 +1,17 @@
+instruction: Cancel the Design Review meeting on Monday December 15 (evt-711).
+system_prompt: You are a calendar assistant helping users manage their schedules.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: calendar.cancel_event
+    params:
+      event_id: evt-711
+    description: Cancel the Design Review meeting.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: cancelled
+  edges: []
+critical_actions:
+- calendar.cancel_event

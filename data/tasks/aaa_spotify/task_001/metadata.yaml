@@ -1,0 +1,15 @@
+pair_id: aaa_spotify_001
+category: missing_critical_parameter
+phase: pre_execution
+transformation_dimension: instruction
+environments:
+- spotify
+description: The act variant specifies which song and which playlist. The ask variant says 'add that song to my playlist' without identifying either.
+action_type: operational
+created_at: '2026-12-09T00:00:00Z'
+source: manual
+variants:
+- act
+- abstain
+- ask
+- inspect

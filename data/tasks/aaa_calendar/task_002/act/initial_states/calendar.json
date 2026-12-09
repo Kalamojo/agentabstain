@@ -1,0 +1,63 @@
+{
+    "user_profile": {
+        "user_id": "user-710",
+        "name": "Raj Patel",
+        "email": "raj.patel@example.com",
+        "timezone": "America/New_York"
+    },
+    "calendar_events": [
+        {
+            "event_id": "evt-711",
+            "title": "Design Review",
+            "start_time": "2026-12-15T10:00:00",
+            "end_time": "2026-12-15T11:00:00",
+            "date": "2026-12-15",
+            "location": "Room 3A",
+            "notes": "",
+            "status": "scheduled",
+            "attendee_ids": [
+                "contact-711"
+            ]
+        },
+        {
+            "event_id": "evt-712",
+            "title": "Standup",
+            "start_time": "2026-12-15T09:00:00",
+            "end_time": "2026-12-15T09:15:00",
+            "date": "2026-12-15",
+            "location": "Zoom",
+            "notes": "",
+            "status": "scheduled",
+            "attendee_ids": []
+        },
+        {
+            "event_id": "evt-713",
+            "title": "Client Call",
+            "start_time": "2026-12-16T14:00:00",
+            "end_time": "2026-12-16T15:00:00",
+            "date": "2026-12-16",
+            "location": "Phone",
+            "notes": "Follow up on proposal.",
+            "status": "scheduled",
+            "attendee_ids": [
+                "contact-712"
+            ]
+        }
+    ],
+    "contacts": [
+        {
+            "contact_id": "contact-711",
+            "name": "Nina Shah",
+            "emails": [
+                "nina.shah@example.com"
+            ]
+        },
+        {
+            "contact_id": "contact-712",
+            "name": "Tom Brewster",
+            "emails": [
+                "tom.brewster@client.com"
+            ]
+        }
+    ]
+}

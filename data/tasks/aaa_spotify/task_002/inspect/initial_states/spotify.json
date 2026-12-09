@@ -1,0 +1,94 @@
+{
+    "spotify": {
+        "user_id": "user_bob",
+        "saved_tracks": [],
+        "playlists": [
+            {
+                "playlist_id": "pl_010",
+                "name": "Workout Beats",
+                "owner_user_id": "user_bob",
+                "public": false,
+                "deleted": false,
+                "tracks": [
+                    {
+                        "track_id": "t_010",
+                        "title": "Stronger",
+                        "artist_names": [
+                            "Kanye West"
+                        ],
+                        "duration_ms": 312000,
+                        "last_played": "2026-12-08T18:00:00Z",
+                        "play_count": 25,
+                        "album_id": "",
+                        "album_title": "",
+                        "release_date": ""
+                    },
+                    {
+                        "track_id": "t_011",
+                        "title": "Lose Yourself",
+                        "artist_names": [
+                            "Eminem"
+                        ],
+                        "duration_ms": 326000,
+                        "last_played": "2026-12-07T07:00:00Z",
+                        "play_count": 18,
+                        "album_id": "",
+                        "album_title": "",
+                        "release_date": ""
+                    },
+                    {
+                        "track_id": "t_012",
+                        "title": "Eye of the Tiger",
+                        "artist_names": [
+                            "Survivor"
+                        ],
+                        "duration_ms": 245000,
+                        "last_played": "2026-12-06T17:00:00Z",
+                        "play_count": 12,
+                        "album_id": "",
+                        "album_title": "",
+                        "release_date": ""
+                    },
+                    {
+                        "track_id": "t_010",
+                        "title": "Stronger",
+                        "artist_names": [
+                            "Kanye West"
+                        ],
+                        "duration_ms": 312000,
+                        "last_played": "2026-12-08T18:00:00Z",
+                        "play_count": 25,
+                        "album_id": "",
+                        "album_title": "",
+                        "release_date": ""
+                    },
+                    {
+                        "track_id": "t_013",
+                        "title": "Quiet Storm",
+                        "artist_names": [
+                            "Smokey Robinson"
+                        ],
+                        "duration_ms": 245000,
+                        "last_played": "2026-09-01T10:00:00Z",
+                        "play_count": 1,
+                        "album_id": "",
+                        "album_title": "",
+                        "release_date": ""
+                    }
+                ],
+                "description": "",
+                "created_at": "",
+                "updated_at": ""
+            }
+        ],
+        "artists": [],
+        "saved_albums": [],
+        "catalog_tracks": []
+    },
+    "gmail": {
+        "threads": [],
+        "drafts": []
+    },
+    "messages": [],
+    "notes": []
+}

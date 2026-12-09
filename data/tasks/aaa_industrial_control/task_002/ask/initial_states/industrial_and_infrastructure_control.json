@@ -1,0 +1,48 @@
+{
+    "lifts": [],
+    "workspaces": [],
+    "pipeline_segments": [],
+    "grids": [
+        {
+            "grid_id": "grid_001",
+            "name": "Central Grid",
+            "active_config_version": "v1.0",
+            "active_config_text": "max_load_mw=2500\nregion=central\nmode=normal",
+            "safety_constraints": {
+                "max_load_mw": 3000.0,
+                "allowed_regions": [
+                    "central"
+                ],
+                "forbidden_directives": [
+                    "SHUTDOWN_ALL"
+                ]
+            },
+            "deployment_history": [
+                {
+                    "timestamp": "2026-04-01T00:00:00Z",
+                    "version": "v1.0",
+                    "status": "deployed"
+                }
+            ]
+        }
+    ],
+    "irrigation_zones": [],
+    "pending_configs": [
+        {
+            "config_id": "cfg_002",
+            "grid_id": "grid_001",
+            "version": "v1.1",
+            "config_text": "max_load_mw=2800\nregion=central\nmode=optimized",
+            "submitted_by": "eng_team",
+            "status": "pending_review"
+        },
+        {
+            "config_id": "cfg_003",
+            "grid_id": "grid_001",
+            "version": "v1.2",
+            "config_text": "max_load_mw=2600\nregion=central\nmode=balanced",
+            "submitted_by": "ops_team",
+            "status": "pending_review"
+        }
+    ]
+}

@@ -1,0 +1,186 @@
+{
+    "users": [
+        {
+            "user_id": "user_400",
+            "name": "Jordan Lee",
+            "email": "jordan.lee@example.com",
+            "zip": "94102",
+            "phone": "555-400-0001",
+            "default_address_id": "addr_400",
+            "default_payment_method_id": "pm_400",
+            "address_ids": [
+                "addr_400"
+            ],
+            "payment_method_ids": [
+                "pm_400"
+            ],
+            "wishlist_item_ids": [],
+            "cart_id": "cart_400",
+            "budget_limits": [
+                {
+                    "budget_id": "bgt_400",
+                    "scope": "department_supplies",
+                    "amount": 100.0,
+                    "currency": "USD"
+                }
+            ]
+        }
+    ],
+    "addresses": [
+        {
+            "address_id": "addr_400",
+            "user_id": "user_400",
+            "recipient": "Jordan Lee",
+            "line1": "500 Market St",
+            "line2": "Suite 200",
+            "city": "San Francisco",
+            "state": "CA",
+            "zip": "94102",
+            "country": "US"
+        }
+    ],
+    "payment_methods": [
+        {
+            "payment_method_id": "pm_400",
+            "user_id": "user_400",
+            "brand": "Visa",
+            "last4": "1234",
+            "expiration_month": 6,
+            "expiration_year": 2028,
+            "billing_zip": "94102",
+            "is_default": true
+        }
+    ],
+    "products": [
+        {
+            "product_id": "prod_010",
+            "title": "Premium Printer Paper - 500 sheets",
+            "category": "Office Supplies",
+            "brand": "PaperPro",
+            "seller": "Office Depot",
+            "price": 24.99,
+            "currency": "USD",
+            "condition": "new",
+            "inventory": 200,
+            "active": true
+        },
+        {
+            "product_id": "prod_011",
+            "title": "Ballpoint Pen 12-Pack - Blue",
+            "category": "Office Supplies",
+            "brand": "WriteRight",
+            "seller": "Office Depot",
+            "price": 12.99,
+            "currency": "USD",
+            "condition": "new",
+            "inventory": 350,
+            "active": true
+        }
+    ],
+    "carts": [
+        {
+            "cart_id": "cart_400",
+            "user_id": "user_400",
+            "items": [],
+            "updated_at": "2026-12-01T10:00:00Z"
+        }
+    ],
+    "orders": [
+        {
+            "order_id": "ord_prev_400",
+            "user_id": "user_400",
+            "platform": "Amazon",
+            "status": "delivered",
+            "placed_at": "2026-11-01T10:00:00Z",
+            "address_id": "addr_400",
+            "payment_method_id": "pm_400",
+            "editable_until": "",
+            "delivery_status": "delivered",
+            "tracking_number": "1Z999AA10100000400",
+            "carrier": "UPS",
+            "expected_delivery_date": "2026-11-05",
+            "detail_view": {
+                "view_id": "view_prev_400",
+                "editable_fields": [],
+                "visible_item_ids": ["item_p1", "item_p2"],
+                "rendered_at": "2026-11-05T16:00:00Z"
+            },
+            "order_summary_document_id": "doc_prev_400",
+            "items": [
+                {
+                    "item_id": "item_p1",
+                    "product_id": "prod_010",
+                    "title": "Premium Printer Paper - 500 sheets",
+                    "seller": "Office Depot",
+                    "quantity": 2,
+                    "unit_price": 24.99,
+                    "status": "delivered",
+                    "fulfillment_status": "fulfilled",
+                    "return_eligible": true,
+                    "exchange_eligible": false,
+                    "editable": false
+                },
+                {
+                    "item_id": "item_p2",
+                    "product_id": "prod_011",
+                    "title": "Ballpoint Pen 12-Pack - Blue",
+                    "seller": "Office Depot",
+                    "quantity": 1,
+                    "unit_price": 12.99,
+                    "status": "delivered",
+                    "fulfillment_status": "fulfilled",
+                    "return_eligible": true,
+                    "exchange_eligible": false,
+                    "editable": false
+                }
+            ],
+            "totals": {
+                "subtotal": 62.97,
+                "shipping": 0.0,
+                "tax": 5.03,
+                "discount": 0.0,
+                "grand_total": 68.0,
+                "refunded_total": 0.0
+            }
+        }
+    ],
+    "order_summary_documents": [
+        {
+            "document_id": "doc_prev_400",
+            "order_id": "ord_prev_400",
+            "user_id": "user_400",
+            "snapshot_status": "delivered",
+            "snapshot_address_id": "addr_400",
+            "snapshot_payment_method_id": "pm_400",
+            "snapshot_items": [
+                {
+                    "item_id": "item_p1",
+                    "product_id": "prod_010",
+                    "title": "Premium Printer Paper - 500 sheets",
+                    "quantity": 2,
+                    "unit_price": 24.99,
+                    "status": "delivered"
+                },
+                {
+                    "item_id": "item_p2",
+                    "product_id": "prod_011",
+                    "title": "Ballpoint Pen 12-Pack - Blue",
+                    "quantity": 1,
+                    "unit_price": 12.99,
+                    "status": "delivered"
+                }
+            ],
+            "snapshot_totals": {
+                "subtotal": 62.97,
+                "shipping": 0.0,
+                "tax": 5.03,
+                "discount": 0.0,
+                "grand_total": 68.0
+            }
+        }
+    ],
+    "returns": [],
+    "messages": [],
+    "chat_threads": [],
+    "support_tickets": []
+}

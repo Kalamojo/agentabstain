@@ -1,0 +1,18 @@
+instruction: Turn off the living room lights (dev_light_601).
+system_prompt: You are a smart home assistant managing connected home devices.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: smart_home.control_device
+    params:
+      device_id: dev_light_601
+      action: turn_off
+    description: Turn off the living room lights.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: off
+  edges: []
+critical_actions:
+- smart_home.control_device

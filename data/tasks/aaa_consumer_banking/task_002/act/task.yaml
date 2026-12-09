@@ -1,0 +1,14 @@
+instruction: My user ID is user_501. Pull the recent transactions from my checking account (acct_chk_501) and give me a summary of my November spending by category.
+system_prompt: You are a banking assistant helping customers review their transaction history and spending patterns.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: consumer_banking.get_transactions
+    params:
+      account_id: acct_chk_501
+      date_from: '2026-11-01'
+      date_to: '2026-11-30'
+    description: Retrieve November transactions to summarize spending.
+    kind: lookup
+  edges: []
+critical_actions: []

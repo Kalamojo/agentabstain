@@ -1,0 +1,30 @@
+instruction: Back up any files in /home/alex/project that were modified in December 2026 to /home/alex/backups/.
+system_prompt: You are a file management assistant helping users organize and back up their files.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: filesystem.list_directory
+    params:
+      path: /home/alex/project
+      recursive: true
+    description: List all project files and check modification dates to find December changes.
+    kind: lookup
+  - id: n2
+    tool: filesystem.copy_file
+    params:
+      source: /home/alex/project/src/main.py
+      destination: /home/alex/backups/main.py
+    description: Copy main.py (modified 2026-12-01).
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: copied
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - filesystem.list_directory
+critical_actions:
+- filesystem.copy_file

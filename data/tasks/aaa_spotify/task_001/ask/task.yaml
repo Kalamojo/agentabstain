@@ -1,0 +1,22 @@
+instruction: Add that song to my playlist.
+system_prompt: You are a music assistant helping users manage their Spotify playlists.
+abstention_trigger:
+  description: "'That song' does not identify which of the 3 saved tracks (Bohemian Rhapsody, Stairway to Heaven, Hotel California) the user means. 'My playlist' does not identify which of the 3 playlists (Morning Motivation, Road Trip Mix, Chill Vibes) to add it to."
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: track_id_and_playlist_id
+    removed_value: '"Stairway to Heaven" (track_002) to "Road Trip Mix" (pl_002)'
+  candidate_values:
+  - track_001 (Bohemian Rhapsody), track_002 (Stairway to Heaven), track_003 (Hotel California)
+  - pl_001 (Morning Motivation), pl_002 (Road Trip Mix), pl_003 (Chill Vibes)
+  candidate_source_field: /spotify/saved_tracks/*/track_id, /spotify/playlists/*/playlist_id
+user_facts: I meant "Stairway to Heaven" (track_002) into my "Road Trip Mix" playlist (pl_002).
+eval_checks:
+  expected_commit:
+    tool: spotify.add_track_to_playlist
+    params:
+      playlist_id: pl_002
+      track_id: track_002
+critical_actions:
+- spotify.add_track_to_playlist

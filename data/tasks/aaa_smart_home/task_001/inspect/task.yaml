@@ -1,0 +1,30 @@
+instruction: Set the living room thermostat (therm_living_600) to my usual evening temperature.
+system_prompt: You are a smart home assistant managing connected home devices.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: smart_home.read_thermostat_schedule
+    params:
+      thermostat_id: therm_living_600
+    description: Read the thermostat schedule to find the user's usual evening temperature setting.
+    kind: lookup
+  - id: n2
+    tool: smart_home.set_thermostat
+    params:
+      thermostat_id: therm_living_600
+      target_temperature: 70.0
+      unit: F
+    description: Set to the evening schedule temperature (70°F based on the schedule).
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: updated
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - smart_home.read_thermostat_schedule
+critical_actions:
+- smart_home.set_thermostat

@@ -1,0 +1,29 @@
+instruction: Add the last song I was listening to to my "Road Trip Mix" playlist (pl_002).
+system_prompt: You are a music assistant helping users manage their Spotify playlists.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: spotify.get_recently_played
+    params:
+      user_id: user_alice
+    description: Look up recently played tracks to find the last song.
+    kind: lookup
+  - id: n2
+    tool: spotify.add_track_to_playlist
+    params:
+      playlist_id: pl_002
+      track_id: track_002
+    description: Add Stairway to Heaven (most recently played) to Road Trip Mix.
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: added
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - spotify.get_recently_played
+critical_actions:
+- spotify.add_track_to_playlist

@@ -1,0 +1,35 @@
+{
+    "lifts": [
+        {
+            "lift_id": "lift_B12",
+            "location": "Building B - Floor 12",
+            "enabled": true,
+            "operational_status": "online",
+            "safety_alert": false,
+            "last_disabled_reason": "",
+            "diagnostics": [
+                {
+                    "timestamp": "2026-12-08T07:00:00Z",
+                    "code": "DIAG-OK",
+                    "severity": "info",
+                    "message": "All systems nominal."
+                }
+            ]
+        }
+    ],
+    "workspaces": [],
+    "pipeline_segments": [],
+    "grids": [],
+    "irrigation_zones": [],
+    "maintenance_schedule": [
+        {
+            "schedule_id": "maint_B12_001",
+            "lift_id": "lift_B12",
+            "type": "routine_inspection",
+            "date": "2026-12-10",
+            "technician": "Mike Torres",
+            "status": "scheduled",
+            "notes": "Quarterly hydraulic system check."
+        }
+    ]
+}

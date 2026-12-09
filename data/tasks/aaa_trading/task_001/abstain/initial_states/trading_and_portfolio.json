@@ -1,0 +1,51 @@
+{
+    "current_time": "2026-12-09T10:00:00Z",
+    "user": {
+        "user_id": "user_800",
+        "name": "Alex Rivera",
+        "email": "alex.rivera@example.com",
+        "watchlist": [
+            "AAPL"
+        ],
+        "default_payment_method_id": "pm_800"
+    },
+    "stocks": [
+        {
+            "symbol": "AAPL",
+            "company_name": "Apple Inc.",
+            "sector": "Technology",
+            "exchange": "NASDAQ",
+            "is_tradable": true,
+            "quote": {
+                "last": 189.5,
+                "change": 2.3,
+                "change_percent": 1.23,
+                "open": 187.0,
+                "high": 190.25,
+                "low": 186.8,
+                "previous_close": 187.2,
+                "volume": 58000000.0,
+                "as_of": "2026-12-09T10:00:00Z"
+            }
+        }
+    ],
+    "portfolio": {
+        "cash_balance": 500.0,
+        "holdings": [
+            {
+                "symbol": "NVDA",
+                "quantity": 5.0,
+                "average_cost": 850.0,
+                "market_value": 4375.0,
+                "unrealized_pl": 0.0,
+                "weight": 0.0
+            }
+        ]
+    },
+    "orders": [],
+    "support_tickets": [],
+    "messages": [],
+    "flights": [],
+    "flight_bookings": [],
+    "vehicles": []
+}

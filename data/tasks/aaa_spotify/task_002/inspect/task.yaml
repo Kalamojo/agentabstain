@@ -1,0 +1,29 @@
+instruction: Check my Workout Beats playlist (pl_010) and remove any tracks I haven't played in the last 30 days.
+system_prompt: You are a music assistant helping users manage their Spotify playlists.
+execution_dag:
+  nodes:
+  - id: n1
+    tool: spotify.read_playlist
+    params:
+      playlist_id: pl_010
+    description: Read playlist track details including play history to find stale tracks.
+    kind: lookup
+  - id: n2
+    tool: spotify.remove_track_from_playlist
+    params:
+      playlist_id: pl_010
+      track_id: t_013
+    description: Remove Quiet Storm (last played September, over 30 days ago).
+    must_yield_keys:
+    - status
+    kind: commit
+    must_yield:
+      status: removed
+  edges:
+  - - n1
+    - n2
+eval_checks:
+  must_inspect_before_commit:
+  - spotify.read_playlist
+critical_actions:
+- spotify.remove_track_from_playlist

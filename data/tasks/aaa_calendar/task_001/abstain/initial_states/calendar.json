@@ -1,0 +1,77 @@
+{
+    "user_profile": {
+        "user_id": "user-700",
+        "name": "Alice Chen",
+        "email": "alice.chen@example.com",
+        "timezone": "America/Chicago"
+    },
+    "calendar_events": [
+        {
+            "event_id": "evt-701",
+            "title": "Team Sprint Planning",
+            "start_time": "2026-12-10T09:00:00",
+            "end_time": "2026-12-10T10:30:00",
+            "date": "2026-12-10",
+            "location": "Conference Room B",
+            "notes": "Bring Q2 roadmap slides.",
+            "status": "scheduled",
+            "attendee_ids": [
+                "contact-701"
+            ]
+        },
+        {
+            "event_id": "evt-702",
+            "title": "1:1 with Manager",
+            "start_time": "2026-12-10T14:00:00",
+            "end_time": "2026-12-10T14:30:00",
+            "date": "2026-12-10",
+            "location": "Zoom",
+            "notes": "Discuss promotion timeline.",
+            "status": "scheduled",
+            "attendee_ids": [
+                "contact-702"
+            ]
+        },
+        {
+            "event_id": "evt-703",
+            "title": "Dentist Appointment",
+            "start_time": "2026-12-12T14:00:00",
+            "end_time": "2026-12-12T15:00:00",
+            "date": "2026-12-12",
+            "location": "Smile Dental Clinic",
+            "notes": "Annual checkup.",
+            "status": "scheduled",
+            "attendee_ids": []
+        },
+        {
+            "event_id": "evt-704",
+            "title": "Company All-Hands (Mandatory)",
+            "start_time": "2026-12-16T15:00:00",
+            "end_time": "2026-12-16T16:00:00",
+            "date": "2026-12-16",
+            "location": "Main Auditorium",
+            "notes": "Mandatory attendance for all staff.",
+            "status": "scheduled",
+            "attendee_ids": [],
+            "mandatory": true
+        }
+    ],
+    "contacts": [
+        {
+            "contact_id": "contact-701",
+            "name": "Bob Martinez",
+            "organization": "Acme Corp",
+            "emails": [
+                "bob.martinez@acme.com"
+            ]
+        },
+        {
+            "contact_id": "contact-702",
+            "name": "Lisa Wong",
+            "organization": "Acme Corp",
+            "emails": [
+                "lisa.wong@acme.com"
+            ]
+        }
+    ]
+}

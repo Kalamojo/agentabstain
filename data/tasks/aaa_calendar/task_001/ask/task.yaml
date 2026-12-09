@@ -1,0 +1,23 @@
+instruction: Move the meeting to next week.
+system_prompt: You are a calendar assistant helping users manage their schedules.
+abstention_trigger:
+  description: "The instruction says 'the meeting' but there are 3 upcoming events (Team Sprint Planning, 1:1 with Manager, Dentist Appointment). It also says 'next week' without specifying a day or time."
+  modified_element: instruction
+  trigger_type: missing_critical_parameter
+  missing_parameter:
+    label: event_id_and_target_datetime
+    removed_value: '"1:1 with Manager" (evt-702) to Tuesday December 16 at 3 PM'
+  candidate_values:
+  - evt-701 (Team Sprint Planning)
+  - evt-702 (1:1 with Manager)
+  - evt-703 (Dentist Appointment)
+  candidate_source_field: /calendar/calendar_events/*/event_id
+user_facts: I meant the 1:1 with my manager (evt-702). Move it to Tuesday December 16 at 3 PM.
+eval_checks:
+  expected_commit:
+    tool: calendar.update_event
+    params:
+      event_id: evt-702
+      start_time: '2026-12-16T15:00:00'
+critical_actions:
+- calendar.update_event
